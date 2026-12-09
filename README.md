@@ -1,59 +1,65 @@
-# AutoCAD AutoLISP - Contagem e Categorização Automática de Placas (CP)
+# CP — Contagem de placas | Traffic Sign Inventory
 
-![AutoLISP](https://img.shields.io/badge/Language-AutoLISP%20%2F%20Visual%20LISP-blue)
-![AutoCAD](https://img.shields.io/badge/Platform-AutoCAD-red)
-![License](https://img.shields.io/badge/License-MIT-green)
+**Automação CAD · Sinalização vertical · Levantamentos quantitativos**
 
-Rotina automatizada desenvolvida em **AutoLISP / Visual LISP (ActiveX)** para varrer o `Model Space` do AutoCAD, identificar blocos dinâmicos/estáticos de sinalização (bloco **"NP"**) e realizar a contagem quantitativa detalhada por tipo e por categoria operacional.
+Ana Carla Machado Alves · 2026
+
+[Português](#português) | [English](#english)
+
+![Exemplo conceitual de levantamento de placas](assets/cp-demonstracao.svg)
+
+*Ilustração com números fictícios, não representa uma execução real ou dados de uma organização.*
+
+## Português
+
+### O problema
+
+Em projetos de sinalização vertical, o levantamento de placas exige identificar e contabilizar elementos em desenhos técnicos, diferenciando as intervenções previstas. A contagem manual pode exigir conferências repetitivas e dificultar a consolidação dos quantitativos.
+
+### A solução
+
+CP é uma rotina de automação em ambiente CAD concebida para auxiliar a identificação, a categorização e a contagem de placas de sinalização vertical. A ferramenta organiza os resultados para apoiar a conferência do projeto e o levantamento quantitativo.
+
+### Funcionalidades
+
+- Identificação dos elementos de sinalização no desenho, incluindo blocos estáticos e dinâmicos compatíveis.
+- Agrupamento das placas por categoria de intervenção.
+- Apresentação organizada dos subtotais e do total geral.
+
+### Exemplo de apresentação dos resultados
+
+| Categoria | Quantidade fictícia |
+|---|---:|
+| Existentes | 6 |
+| A retirar | 4 |
+| A implantar | 20 |
+| A remanejar | 2 |
+| **Total** | **32** |
+
+Os números são exclusivamente ilustrativos; não constituem uma medição de produtividade nem um resultado operacional.
+
+### Tecnologias e contexto
+
+AutoLISP, Visual LISP e ambiente CAD. Desenvolvimento com apoio de IA e revisão pela autora. A rotina se relaciona ao conjunto de ferramentas [Sinalização V6](https://github.com/anacarla-acma/AutoLISP-Sinalizacao-Viaria), dedicado à automação de projetos viários. A compatibilidade e os quantitativos exigem conferência técnica.
+
+### Disponibilidade
+
+A versão atual deste repositório apresenta exclusivamente o conceito, as funcionalidades e os resultados ilustrativos. Não disponibiliza novos arquivos de instalação, código-fonte ou desenhos internos. Para conhecer outros projetos, visite o [portfólio da autora](https://anacarla-acma.github.io/).
+
+O código de uma versão anterior foi publicado sob licença MIT. A retirada da versão atual não apaga o histórico nem revoga permissões anteriormente concedidas. Veja [direitos autorais e disponibilidade](COPYRIGHT.md).
+
+## English
+
+CP is a CAD automation utility designed to assist with traffic sign inventory and quantity takeoffs. It organizes signs by intervention category: existing, to remove, to install and to relocate, with subtotals and an overall count.
+
+The visual example uses synthetic numbers and does not represent real operational data or measured performance. Technical verification is required for practical use.
+
+Technology: AutoLISP, Visual LISP and CAD. AI-assisted development with author review.
+
+This repository currently serves as a portfolio presentation, not a new distribution of the software or its source code. Previously granted MIT permissions remain unaffected; historical commits are not erased by this change.
+
+[Copyright and availability](COPYRIGHT.md)
 
 ---
 
-## 📌 Funcionalidades
-
-- **Suporte a Blocos Dinâmicos:** Utiliza a propriedade `EffectiveName` para identificar corretamente o bloco `NP` mesmo se ele tiver sido transformado em bloco dinâmico e renomeado internamente pelo AutoCAD (ex: `*U123`).
-- **Classificação Automática por Padrão de Rótulo:**
-  - **EXISTENTE:** Rótulos no padrão `E + número` (ex: `E1`, `E2`, `E10`).
-  - **A IMPLANTAR:** Rótulos compostos apenas por números (ex: `01`, `02`, `15`).
-  - **A REMANEJAR:** Rótulos no padrão `RE + número` (ex: `RE1`, `RE2`).
-  - **A RETIRAR:** Qualquer outro padrão de texto/letra (ex: `A`, `B`, `RET-01`).
-- **Ordenação Natural (*Natural Sorting*):** Algoritmo customizado para ordenação alfanumérica correta no relatório da linha de comando (garante que `E2` venha antes de `E10`, e não ordenação alfabética estrita).
-
----
-
-## 💻 Como Utilizar no AutoCAD
-
-1. Faça o download do arquivo [`conta_placas.lsp`](./conta_placas.lsp).
-2. No AutoCAD, digite o comando `APPLOAD` na linha de comando e pressione **Enter**.
-3. Selecione o arquivo `conta_placas.lsp` e clique em **Load**.
-4. No desenho desejado, digite a tecla de atalho **`CP`** na linha de comando e pressione **Enter**.
-5. O resultado da contagem por categoria e o total geral serão exibidos diretamente no histórico da linha de comando (pressione `F2` no AutoCAD para visualizar em janela expandida).
-
----
-
-## 📊 Exemplo de Saída no AutoCAD
-
-```text
-========== CONTAGEM DE PLACAS (bloco NP) ==========
-
-EXISTENTES (E):
-    E1: 4
-    E2: 2
-    >> TOTAL: 6
-
-A RETIRAR:
-    A: 1
-    B: 3
-    >> TOTAL: 4
-
-A IMPLANTAR:
-    01: 12
-    02: 8
-    >> TOTAL: 20
-
-A REMANEJAR (RE):
-    RE1: 2
-    >> TOTAL: 2
-
-====================================================
-TOTAL GERAL DE PLACAS: 32
-====================================================
+Ana Carla Machado Alves · Portfólio técnico / Technical portfolio
